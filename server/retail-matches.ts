@@ -5,6 +5,7 @@ import { randomUUID } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 import { ENGINE,runRetailMatch } from '../src/retail-match.ts';
 import type { Options } from '../src/retail-match.ts';
+import { summarizeSigilCoverage } from '../src/sigil-coverage.ts';
 import { CATALOG,PRINT_EDITION } from '../src/retail-cards.ts';
 
 type Result=ReturnType<typeof runRetailMatch>;
@@ -55,6 +56,7 @@ export function retailBatch(db:ReturnType<typeof openRetailMatches>,size:number,
   const unseen=CATALOG.filter(x=>!moves['card:'+x.page]).map(x=>x.name);
   const summary={id,edition:PRINT_EDITION,engine:ENGINE,mode:options.mode,chatbotEligible:false,size,options,results,cleanWins,turns,
     cardsSeen:CATALOG.length-unseen.length,unseen,orderedPairsObserved:Object.keys(ordered).length,
+    sigilCoverage:summarizeSigilCoverage(ordered),
     orderedPairs:Object.entries(ordered).sort((a,b)=>b[1]-a[1]),assumptions,review,moves};
   db.finish(id,summary);return summary;
 }

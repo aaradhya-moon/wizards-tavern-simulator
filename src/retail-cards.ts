@@ -1,3 +1,4 @@
+import { sigilsAt } from './card-sigils.ts';
 /** December 10 print PDF. Odd pages 1–339 are deck fronts; 341–356 are wizard references. */
 export const PRINT_EDITION = 'wizards-tavern-2026-12-10-cards';
 export const ICON_LEGEND = {
@@ -19,7 +20,7 @@ export const ICON_LEGEND = {
 } as const;
 export type Icon = keyof typeof ICON_LEGEND;
 export type Kind='spell'|'item'|'event';
-export type CatalogCard={name:string;page:number;copies:number;kind:Kind};
+export type CatalogCard={name:string;page:number;copies:number;kind:Kind;sigils:readonly Icon[]};
 const GROUPS:readonly [number,number,string][]=[
   [1,4,'Fireball'],[9,4,'Flamethrower'],[17,4,'Flame Strike'],[25,3,'Rage'],
   [31,4,'Lightning'],[39,4,'Thunderstorm'],[47,4,'Amplify'],[55,3,'Overload'],
@@ -41,7 +42,7 @@ const GROUPS:readonly [number,number,string][]=[
   [325,1,'Power Exchange'],[327,1,'Yes Sire!'],[329,1,'Treasure Hunter'],[331,1,'Transmute'],
   [333,1,'Slay the Monster'],[335,1,'Phoenix'],[337,1,'Zombies!'],[339,1,'Restoration'],
 ];
-export const CATALOG:readonly CatalogCard[]=GROUPS.map(([page,copies,name])=>({page,copies,name,kind:page<241?'spell':page<289?'item':'event'}));
+export const CATALOG:readonly CatalogCard[]=GROUPS.map(([page,copies,name])=>({page,copies,name,kind:page<241?'spell':page<289?'item':'event',sigils:sigilsAt(page)}));
 export type Element='Fire'|'Lightning'|'Nature'|'Wind'|'Ice'|'Earth'|'Dark'|'Light';
 type Effect='attack'|'amplify'|'rage'|'rejuvenate'|'heal-spell'|'ice-armour'|'stone-form'|'block'|'swirl'|'heal-item'|'mana-item'|'attack-damage-item'|'attack-roll-item'|'restore-event'|'curse-event';
 export type Spec={effect:Effect;mana:number;amount:number;bonus?:number;element?:Element;elementMana?:number;icons:readonly Icon[]};
