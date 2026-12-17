@@ -12,7 +12,8 @@
     "simulate": "node server/batch.ts",
     "build": "vite build",
     "typecheck": "tsc --noEmit",
-    "bots": "node server/matches.ts"
+    "bots": "node server/matches.ts",
+    "retail": "node server/retail.ts"
   },
   "dependencies": {
     "react": "19.3.1",

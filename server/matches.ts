@@ -66,13 +66,14 @@ if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url))
   try {
     if(cmd==='replay'&&args[0])console.log(JSON.stringify(replayMatch(db,args[0]),null,2));
     else if(cmd==='batch'){
+      if(!args.includes('--fixtures'))throw new Error('Retail matches are not available yet. Use --fixtures only to test the runner with synthetic cards, or npm run retail -- coverage for real-card progress.');
       const defaults={games:500,seed:1,players:4,maxTurns:450,stallTurns:30};
-      const numeric=args.filter(x=>x!=='--passive');
+      const numeric=args.filter(x=>x!=='--passive'&&x!=='--fixtures');
       const [games,seed,players,maxTurns,stallTurns]=Object.values(defaults).map((v,i)=>numeric[i]===undefined?v:Number(numeric[i])) as [number,number,number,number,number];
       const policies:Policy[]|undefined=args.includes('--passive')&&Number.isSafeInteger(players)&&players>=2&&players<=8?Array.from({length:players},()=> 'passive'):undefined;
       const settings={players,maxTurns,stallTurns,...(policies?{policies}:{})};
       console.log(JSON.stringify(runBatch(db,games,seed,settings),null,2));
-    }else throw new Error('Usage: npm run bots -- batch [games] [seed] [players] [maxTurns] [stallTurns] [--passive] | replay <match-id>');
+    }else throw new Error('Usage: npm run bots -- batch [games] [seed] [players] [maxTurns] [stallTurns] --fixtures [--passive] | replay <match-id>');
   } catch(e){console.error(e instanceof Error?e.message:e);process.exitCode=1;}
   finally{db.close();}
 }
