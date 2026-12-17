@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import { CATALOG, SPECS, coverage, requireFullRetailImplementation } from '../src/retail-cards.ts';
+import { CATALOG, SPECS, coverage } from '../src/retail-cards.ts';
 import { runRetailScenario } from '../src/retail-scenario.ts';
 import type { Scenario } from '../src/retail-scenario.ts';
 const turn=(player:string)=>({type:'turn',player} as const);
@@ -14,7 +14,6 @@ test('print counts, pages and unsupported cards stay explicit',()=>{
  assert.equal(c.pending.length,55);assert.equal(CATALOG.filter(x=>x.kind==='event').length,26);
  assert.equal(CATALOG.every(x=>x.page%2===1&&x.page<=339),true);assert.equal(new Set(CATALOG.map(x=>x.page)).size,76);
  assert.deepEqual(SPECS[107]?.icons,['defenseRoll','counter','defense']);
- assert.throws(requireFullRetailImplementation,/55 card effects pending/);
 });
 test('Fireball costs one, Fire wizard deals two, off-element deals one',()=>{
  const a=runRetailScenario(fixture([1],[],[turn('A'),atk(1)]));

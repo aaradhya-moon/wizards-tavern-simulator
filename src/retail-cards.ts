@@ -76,7 +76,3 @@ export function coverage(){
     implementedCards:playable.length, executableCopies:playable.reduce((n,c)=>n+c.copies,0),
     pending:CATALOG.filter(c=>!SPECS[c.page]).map(c=>({page:c.page,name:c.name}))};
 }
-export function requireFullRetailImplementation():never {
-  const c=coverage();
-  throw new Error('Full retail mode is disabled: '+c.pending.length+' card effects pending, plus full-match wizard revival, physical/social events, and unresolved timing. No synthetic cards will be substituted.');
-}
