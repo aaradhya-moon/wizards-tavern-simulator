@@ -11,7 +11,8 @@
     "replay": "node server/replay.ts",
     "simulate": "node server/batch.ts",
     "build": "vite build",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "bots": "node server/matches.ts"
   },
   "dependencies": {
     "react": "19.3.1",

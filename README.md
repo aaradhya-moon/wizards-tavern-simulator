@@ -23,3 +23,9 @@ Source: December 2, 2026 supplied 24-page rulebook, PDF pages 7–8 and 10–14 
 ## Stack and reporting
 
 TypeScript domain engine with a Node.js test runner and SQLite. React and Vite provide the private table UI against the same typed engine. Never expose this internal report service to the public as-is. SQLite holds exact input, result, timestamp, edition, and approval flag automatically. It is ignored by Git. CSV is for team review; reviewed JSON is for a later separate chatbot ingestion step, not an automatic sync. The original rulebook, card assets, raw simulation files and any credentials do not belong in Git. See [build checklist](docs/full-game.md).
+
+## Automated bot matches (fixture sandbox)
+
+`npm run bots -- batch 1000 100 4` runs unattended from opening draw to fifth-gem win (or a configurable safety cutoff), saves each result to private SQLite, and prints coverage counts, winner/starting-seat tallies, the longest match, and IDs for flagged replays. Arguments are games, initial seed, seats, max turns and no-damage limit. Bot policies include aggressive, economy, random and passive. Try `npm run bots -- batch 1 100 4 100 12 --passive` to see a stall report. Use `npm run bots -- replay <match-id>` to reconstruct the exact moves, rolls, turns and findings.
+
+**This sandbox uses invented test cards, not the Wizards Tavern deck.** It exercises draft-free setup, draws/redraws, spell limits, opposed rolls, health/mana/gems, synthetic counters/combos/events, knockouts and baseline revival. Its item/event effects, counters, exhaustion ordering, tiebreak repeats, and policies are test assumptions; it does not validate specific printed cards, wizard bonuses, advanced timing, Team Mode, or retail balance. These reports are not eligible for chatbot ingestion and do not appear in the reviewed report export. A high match count does not close those gaps.
